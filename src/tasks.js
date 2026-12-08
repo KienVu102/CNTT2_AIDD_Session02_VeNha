@@ -17,6 +17,13 @@ function markDone(list, id) {
  * @returns {Array} danh sách việc sau khi đổi tên
  */
 function renameTask(list, id, newTitle) {
-  throw new Error('Chưa làm');
+  const title = typeof newTitle === 'string' ? newTitle.trim() : '';
+  if (title === '') throw new Error('Tiêu đề phải là chuỗi khác rỗng');
+  if (title.length > 60) throw new Error('Tiêu đề tối đa 60 ký tự');
+  const items = Array.isArray(list) ? list : [];
+  const index = items.findIndex(t => t && t.id === id);
+  if (index === -1) throw new Error('Không có việc ' + id);
+  // Danh sách mới; chỉ việc được đổi tên là bản sao, các việc khác giữ nguyên.
+  return items.map((t, i) => (i === index ? { ...t, title } : t));
 }
 module.exports = { tasks, markDone, renameTask };
